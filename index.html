@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО Климат Системс — Инженерные системы под ключ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0c1220;
+      --card: rgba(255,255,255,0.06);
+      --card-strong: rgba(255,255,255,0.09);
+      --line: rgba(255,255,255,0.12);
+      --text: #f4f7fb;
+      --muted: #9ca8bb;
+      --gold: #d6a85f;
+      --gold-soft: rgba(214,168,95,0.18);
+      --accent: #8fb7ff;
+      --shadow: 0 18px 60px rgba(0,0,0,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(214,168,95,0.12), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(143,183,255,0.10), transparent 24%),
+        linear-gradient(180deg, #060a12 0%, #0a101c 40%, #070b14 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0));
+      z-index: -1;
+    }
+
+    .container-premium {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .glass-soft {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.035));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow);
+    }
+
+    .gold-line {
+      position: relative;
+    }
+
+    .gold-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -12px;
+      width: 78px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(6, 10, 18, 0.55);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .nav-link {
+      color: #c9d3e2;
+      transition: 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: white;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ffffff, #dfe7f5);
+      color: #0a0f18;
+      padding: 15px 26px;
+      border-radius: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s ease;
+      box-shadow: 0 16px 40px rgba(255,255,255,0.12);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px rgba(255,255,255,0.16);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 26px;
+      border-radius: 16px;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.03);
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding-top: 120px;
+      padding-bottom: 80px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(214,168,95,0.24);
+      background: rgba(214,168,95,0.08);
+      color: #f2d4a1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 0.98;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 22px;
+    }
+
+    .hero-title span {
+      color: #f3d6a5;
+    }
+
+    .hero-subtitle {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .hero-panel {
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 520px;
+      position: relative;
+    }
+
+    .hero-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7,11,20,0.08), rgba(7,11,20,0.55)),
+        linear-gradient(135deg, rgba(214,168,95,0.10), transparent 40%);
+    }
+
+    .hero-panel-card {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2;
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(10,14,24,0.62);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+    }
+
+    .stats-card,
+    .feature-card,
+    .service-card,
+    .process-card,
+    .cta-card {
+      border-radius: 24px;
+    }
+
+    .stats-card {
+      padding: 28px;
+      text-align: center;
+    }
+
+    .stats-number {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .stats-label {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+      max-width: 760px;
+    }
+
+    .feature-card {
+      padding: 28px;
+      transition: 0.28s ease;
+    }
+
+    .feature-card:hover,
+    .service-card:hover,
+    .process-card:hover {
+      transform: translateY(-5px);
+      background: var(--card-strong);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(214,168,95,0.18), rgba(143,183,255,0.12));
+      border: 1px solid rgba(255,255,255,0.10);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .service-card {
+      overflow: hidden;
+      transition: 0.28s ease;
+      cursor: pointer;
+    }
+
+    .service-image-wrap {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .service-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.45s ease;
+    }
+
+    .service-card:hover .service-image-wrap img {
+      transform: scale(1.06);
+    }
+
+    .service-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,11,20,0.02), rgba(7,11,20,0.62));
+    }
+
+    .service-content {
+      padding: 24px;
+    }
+
+    .service-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .service-text {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .service-tag {
+      display: inline-flex;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #f2d4a1;
+      background: rgba(214,168,95,0.10);
+      border: 1px solid rgba(214,168,95,0.16);
+    }
+
+    .process-card {
+      padding: 28px;
+      transition: 0.25s ease;
+    }
+
+    .process-step {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-weight: 800;
+      color: #111723;
+      background: linear-gradient(135deg, #f1d29a, #d6a85f);
+    }
+
+    .cta-card {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(214,168,95,0.09);
+      filter: blur(8px);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3,5,10,0.94);
+      padding: 24px;
+    }
+
+    .modal-inner {
+      position: relative;
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 22px;
+      display: block;
+      box-shadow: 0 20px 70px rgba(0,0,0,0.55);
+    }
+
+    .arrow,
+    .close-btn {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s ease;
+      font-size: 26px;
+    }
+
+    .arrow:hover,
+    .close-btn:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .arrow.left {
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .arrow.right {
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .close-btn {
+      top: 18px;
+      right: 18px;
+      font-size: 22px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      padding: 15px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1fae56, #25D366);
+      box-shadow: 0 18px 36px rgba(37,211,102,0.28);
+      transition: 0.25s ease;
+    }
+
+    .whatsapp:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 991px) {
+      .hero {
+        padding-top: 110px;
+      }
+
+      .hero-panel {
+        min-height: 380px;
+        margin-top: 28px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .topbar .desktop-nav {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 42px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .service-image-wrap {
+        height: 220px;
+      }
+
+      .cta-card {
+        padding: 28px;
+      }
+
+      .arrow {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container-premium">
+      <div class="flex items-center justify-between py-4">
+        <div class="flex items-center gap-3">
+          <img src="logo.jpg" alt="Логотип" class="h-12 w-12 rounded-2xl object-cover border border-white/10">
+          <div>
+            <div class="text-lg font-bold tracking-wide">ООО Климат Системс</div>
+            <div class="text-xs text-slate-400">Инженерные системы под ключ</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav flex items-center gap-8 text-sm">
+          <a href="#" class="nav-link">Главная</a>
+          <a href="#services" class="nav-link">Услуги</a>
+          <a href="#advantages" class="nav-link">Преимущества</a>
+          <a href="#process" class="nav-link">Этапы работ</a>
+          <a href="contact.html" class="btn-secondary">Контакты</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container-premium">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="hero-badge">
+            <span>●</span>
+            <span>Профессиональный монтаж инженерных систем</span>
+          </div>
+
+          <h1 class="hero-title">
+            Инженерные системы<br>
+            <span>премиального уровня</span><br>
+            для частных и коммерческих объектов
+          </h1>
+
+          <p class="hero-subtitle">
+            Выполняем вентиляцию, канализацию и электромонтаж под ключ.
+            Работаем аккуратно, поэтапно и с ориентацией на надежный результат,
+            который выглядит и служит дорого.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="contact.html" class="btn-primary">Оставить заявку</a>
+            <a href="#services" class="btn-secondary">Посмотреть работы</a>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4 mt-10">
+            <div class="glass-soft rounded-2xl p-4">
+              <div class="text-2xl font-extrabold">120+</div>
+              <div class="text-sm text-slate-400 mt-1">реализованных объектов</div>
+            </div>
+            <div class="glass-soft rounded-2xl p-4">
+              <div class="text-2xl font-extrabold">10 лет</div>
+              <div class="text-sm text-slate-400 mt-1">опыта в инженерии</div>
+            </div>
+            <div class="glass-soft rounded-2xl p-4">
+              <div class="text-2xl font-extrabold">24/7</div>
+              <div class="text-sm text-slate-400 mt-1">поддержка и связь</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel glass">
+          <img src="images15.png" alt="Инженерные работы">
+          <div class="hero-panel-card">
+            <div class="text-sm text-amber-200 mb-2">Надежность. Чистый монтаж. Реальные объекты.</div>
+            <div class="text-xl font-bold">Комплексный подход к инженерным системам</div>
+            <div class="text-sm text-slate-300 mt-2">
+              От выезда и оценки до монтажа, сдачи и сопровождения.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-premium">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="stats-card glass">
+          <div class="stats-number">120+</div>
+          <div class="stats-label">объектов в портфолио</div>
+        </div>
+        <div class="stats-card glass">
+          <div class="stats-number">10 лет</div>
+          <div class="stats-label">практического опыта</div>
+        </div>
+        <div class="stats-card glass">
+          <div class="stats-number">24/7</div>
+          <div class="stats-label">связь с клиентом</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages" class="section">
+    <div class="container-premium">
+      <div class="mb-12">
+        <div class="text-sm uppercase tracking-[0.22em] text-amber-200 mb-4">Почему выбирают нас</div>
+        <h2 class="section-title gold-line">Делаем не просто монтаж, а уровень, который видно сразу</h2>
+        <p class="section-text mt-7">
+          Мы собираем решения, которые выглядят аккуратно, продуманно и профессионально.
+          Работаем с инженерными системами как с визитной карточкой объекта: важно не только чтобы работало,
+          но и чтобы всё было сделано на уровне.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div class="feature-card glass">
+          <div class="feature-icon">01</div>
+          <div class="text-xl font-bold mb-3">Реальные объекты</div>
+          <div class="text-slate-400 leading-7">
+            На сайте используются фото выполненных работ, а не шаблонный сток.
+          </div>
+        </div>
+
+        <div class="feature-card glass">
+          <div class="feature-icon">02</div>
+          <div class="text-xl font-bold mb-3">Под ключ</div>
+          <div class="text-slate-400 leading-7">
+            Берем объект от оценки и подготовки до финального результата и сдачи.
+          </div>
+        </div>
+
+        <div class="feature-card glass">
+          <div class="feature-icon">03</div>
+          <div class="text-xl font-bold mb-3">Аккуратный монтаж</div>
+          <div class="text-slate-400 leading-7">
+            Следим за эстетикой, безопасностью, чистотой линий и общей логикой исполнения.
+          </div>
+        </div>
+
+        <div class="feature-card glass">
+          <div class="feature-icon">04</div>
+          <div class="text-xl font-bold mb-3">Ответственный подход</div>
+          <div class="text-slate-400 leading-7">
+            На связи с клиентом, соблюдаем этапность, сроки и прозрачность по работам.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container-premium">
+      <div class="mb-12">
+        <div class="text-sm uppercase tracking-[0.22em] text-amber-200 mb-4">Наши услуги</div>
+        <h2 class="section-title gold-line">Основные направления работ</h2>
+        <p class="section-text mt-7">
+          Нажимай на карточку — откроется галерея с фотографиями выполненных объектов.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-7">
+        <div class="service-card glass" onclick="openGallery('vent')">
+          <div class="service-image-wrap">
+            <img src="images15.png" alt="Вентиляция">
+          </div>
+          <div class="service-content">
+            <div class="service-title">Вентиляция</div>
+            <div class="service-text">
+              Монтаж и обслуживание вентиляционных систем, воздуховодов и сопутствующих инженерных решений.
+            </div>
+            <div class="service-tag">Смотреть фото работ</div>
+          </div>
+        </div>
+
+        <div class="service-card glass" onclick="openGallery('electro')">
+          <div class="service-image-wrap">
+            <img src="images34.webp" alt="Электромонтаж">
+          </div>
+          <div class="service-content">
+            <div class="service-title">Электромонтаж</div>
+            <div class="service-text">
+              Щиты, автоматика, прокладка кабельных трасс, подключение и пусконаладочные работы.
+            </div>
+            <div class="service-tag">Смотреть фото работ</div>
+          </div>
+        </div>
+
+        <div class="service-card glass" onclick="openGallery('water')">
+          <div class="service-image-wrap">
+            <img src="images1.jpeg" alt="Канализация">
+          </div>
+          <div class="service-content">
+            <div class="service-title">Канализация</div>
+            <div class="service-text">
+              Монтаж наружных и внутренних систем канализации, подготовка и аккуратная реализация на объекте.
+            </div>
+            <div class="service-tag">Смотреть фото работ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="container-premium">
+      <div class="mb-12">
+        <div class="text-sm uppercase tracking-[0.22em] text-amber-200 mb-4">Этапы работ</div>
+        <h2 class="section-title gold-line">Понятный и прозрачный процесс</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div class="process-card glass">
+          <div class="process-step">1</div>
+          <div class="text-xl font-bold mb-3">Заявка</div>
+          <div class="text-slate-400 leading-7">
+            Обсуждаем задачу, тип объекта, сроки и ожидаемый результат.
+          </div>
+        </div>
+
+        <div class="process-card glass">
+          <div class="process-step">2</div>
+          <div class="text-xl font-bold mb-3">Оценка</div>
+          <div class="text-slate-400 leading-7">
+            Формируем понимание по объему работ, решениям и этапности монтажа.
+          </div>
+        </div>
+
+        <div class="process-card glass">
+          <div class="process-step">3</div>
+          <div class="text-xl font-bold mb-3">Монтаж</div>
+          <div class="text-slate-400 leading-7">
+            Выполняем работы аккуратно, с контролем качества и соблюдением технологии.
+          </div>
+        </div>
+
+        <div class="process-card glass">
+          <div class="process-step">4</div>
+          <div class="text-xl font-bold mb-3">Сдача</div>
+          <div class="text-slate-400 leading-7">
+            Передаем готовый результат и остаемся на связи по дальнейшим вопросам.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-premium">
+      <div class="cta-card glass">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="text-sm uppercase tracking-[0.22em] text-amber-200 mb-4">Обсудим ваш объект</div>
+            <h2 class="section-title !mb-4">Нужен аккуратный и надежный монтаж под ключ?</h2>
+            <p class="section-text">
+              Оставьте заявку — обсудим задачу, подберем решение и сориентируем по следующему шагу.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap lg:justify-end gap-4">
+            <a href="contact.html" class="btn-primary">Оставить заявку</a>
+            <a href="https://wa.me/79999999999" class="btn-secondary">Написать в WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 border-t border-white/5">
+    <div class="container-premium flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-slate-400 text-sm">
+      <div>© 2026 ООО Климат Системс</div>
+      <div>Вентиляция • Канализация • Электромонтаж</div>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal">
+    <div class="modal-inner" id="modalInner">
+      <button type="button" class="close-btn" id="closeBtn" aria-label="Закрыть галерею">✕</button>
+      <button type="button" class="arrow left" id="prevBtn" aria-label="Предыдущее фото">‹</button>
+      <img id="modalImg" src="" alt="Фото объекта">
+      <button type="button" class="arrow right" id="nextBtn" aria-label="Следующее фото">›</button>
+    </div>
+  </div>
+
+  <a href="https://wa.me/79999999999" class="whatsapp">WhatsApp</a>
+
+  <script>
+    const galleries = {
+      vent: [
+        "images15.png","images16.png","images17.webp","images18.webp","images19.webp",
+        "images10.jpeg","images11.jpeg","images12.jpeg","images13.jpeg","images14.jpeg",
+        "images20.webp","images21.webp","images22.webp"
+      ],
+      electro: [
+        "images34.webp","35.webp","36.webp","37.webp","38.webp",
+        "images23.jpeg","images24.webp","images25.webp","images26.webp","images27.webp",
+        "images28.webp","images29.jpeg","images30.jpeg","images31.jpeg","images32.jpeg","images33.webp"
+      ],
+      water: [
+        "images1.jpeg","images2.jpeg","images3.jpeg","images4.jpeg",
+        "images5.webp","images6.webp","images7.webp","images8.webp","images9.webp"
+      ]
+    };
+
+    let current = 0;
+    let currentGallery = [];
+
+    const modal = document.getElementById("modal");
+    const modalInner = document.getElementById("modalInner");
+    const modalImg = document.getElementById("modalImg");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const closeBtn = document.getElementById("closeBtn");
+
+    function renderGalleryImage() {
+      if (!currentGallery.length) return;
+      modalImg.src = currentGallery[current];
+    }
+
+    function openGallery(type) {
+      currentGallery = galleries[type] || [];
+      if (!currentGallery.length) return;
+      current = 0;
+      renderGalleryImage();
+      modal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    function showNextPhoto() {
+      if (!currentGallery.length) return;
+      current = (current + 1) % currentGallery.length;
+      renderGalleryImage();
+    }
+
+    function showPrevPhoto() {
+      if (!currentGallery.length) return;
+      current = (current - 1 + currentGallery.length) % currentGallery.length;
+      renderGalleryImage();
+    }
+
+    modal.addEventListener("click", closeModal);
+    modalInner.addEventListener("click", function(event) {
+      event.stopPropagation();
+    });
+    prevBtn.addEventListener("click", function(event) {
+      event.stopPropagation();
+      showPrevPhoto();
+    });
+    nextBtn.addEventListener("click", function(event) {
+      event.stopPropagation();
+      showNextPhoto();
+    });
+    closeBtn.addEventListener("click", function(event) {
+      event.stopPropagation();
+      closeModal();
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (modal.style.display !== "flex") return;
+
+      if (event.key === "Escape") closeModal();
+      if (event.key === "ArrowRight") showNextPhoto();
+      if (event.key === "ArrowLeft") showPrevPhoto();
+    });
+  </script>
+</body>
+</html>

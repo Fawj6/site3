@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты — ООО Климат Системс</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0c1220;
+      --card: rgba(255,255,255,0.06);
+      --card-strong: rgba(255,255,255,0.09);
+      --line: rgba(255,255,255,0.12);
+      --text: #f4f7fb;
+      --muted: #9ca8bb;
+      --gold: #d6a85f;
+      --gold-soft: rgba(214,168,95,0.18);
+      --accent: #8fb7ff;
+      --shadow: 0 18px 60px rgba(0,0,0,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(214,168,95,0.12), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(143,183,255,0.10), transparent 24%),
+        linear-gradient(180deg, #060a12 0%, #0a101c 40%, #070b14 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0));
+      z-index: -1;
+    }
+
+    .container-premium {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(6, 10, 18, 0.55);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .nav-link {
+      color: #c9d3e2;
+      transition: 0.25s ease;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: white;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ffffff, #dfe7f5);
+      color: #0a0f18;
+      padding: 15px 26px;
+      border-radius: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s ease;
+      box-shadow: 0 16px 40px rgba(255,255,255,0.12);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px rgba(255,255,255,0.16);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 26px;
+      border-radius: 16px;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.03);
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow);
+    }
+
+    .glass-soft {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.035));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow);
+    }
+
+    .gold-line {
+      position: relative;
+    }
+
+    .gold-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -12px;
+      width: 78px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .hero {
+      min-height: 62vh;
+      padding-top: 120px;
+      padding-bottom: 70px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(214,168,95,0.24);
+      background: rgba(214,168,95,0.08);
+      color: #f2d4a1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 6vw, 68px);
+      line-height: 0.98;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+    }
+
+    .hero-title span {
+      color: #f3d6a5;
+    }
+
+    .hero-subtitle {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .hero-panel {
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 420px;
+      position: relative;
+    }
+
+    .hero-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7,11,20,0.08), rgba(7,11,20,0.55)),
+        linear-gradient(135deg, rgba(214,168,95,0.10), transparent 40%);
+    }
+
+    .hero-panel-card {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2;
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(10,14,24,0.62);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+      max-width: 760px;
+    }
+
+    .contact-card,
+    .form-card,
+    .info-card {
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    .contact-card,
+    .form-card,
+    .info-card,
+    .mini-card {
+      transition: 0.28s ease;
+    }
+
+    .contact-card:hover,
+    .form-card:hover,
+    .info-card:hover,
+    .mini-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .contact-card,
+    .form-card,
+    .info-card,
+    .mini-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .contact-card-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(214,168,95,0.18), rgba(143,183,255,0.12));
+      border: 1px solid rgba(255,255,255,0.10);
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .contact-desc {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .form-card {
+      padding: 34px;
+    }
+
+    .form-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .form-subtitle {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 14px;
+      color: #c8d0dd;
+      margin-bottom: 10px;
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      color: white;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .input::placeholder,
+    .textarea::placeholder {
+      color: #778397;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      border-color: rgba(214,168,95,0.45);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 0 0 4px rgba(214,168,95,0.10);
+    }
+
+    .textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .info-card {
+      padding: 30px;
+      height: 100%;
+    }
+
+    .mini-card {
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .mini-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .mini-text {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(214,168,95,0.08);
+      border: 1px solid rgba(214,168,95,0.16);
+      color: #f2d4a1;
+      font-size: 14px;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      padding: 15px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1fae56, #25D366);
+      box-shadow: 0 18px 36px rgba(37,211,102,0.28);
+      transition: 0.25s ease;
+    }
+
+    .whatsapp:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    @media (max-width: 991px) {
+      .hero {
+        padding-top: 110px;
+      }
+
+      .hero-panel {
+        min-height: 320px;
+        margin-top: 26px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 40px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .form-card,
+      .info-card,
+      .contact-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container-premium">
+      <div class="flex items-center justify-between py-4">
+        <div class="flex items-center gap-3">
+          <img src="logo.jpg" alt="Логотип" class="h-12 w-12 rounded-2xl object-cover border border-white/10">
+          <div>
+            <div class="text-lg font-bold tracking-wide">ООО Климат Системс</div>
+            <div class="text-xs text-slate-400">Инженерные системы под ключ</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav flex items-center gap-8 text-sm">
+          <a href="index.html" class="nav-link">Главная</a>
+          <a href="index.html#services" class="nav-link">Услуги</a>
+          <a href="index.html#advantages" class="nav-link">Преимущества</a>
+          <a href="contact.html" class="btn-secondary">Контакты</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container-premium">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="hero-badge">
+            <span>●</span>
+            <span>Свяжитесь с нами удобным способом</span>
+          </div>
+
+          <h1 class="hero-title">
+            Контакты<br>
+            <span>для быстрого старта</span><br>
+            по вашему объекту
+          </h1>
+
+          <p class="hero-subtitle">
+            Напишите или позвоните нам, чтобы обсудить вентиляцию, канализацию
+            или электромонтаж. Сориентируем по следующему шагу и подскажем,
+            как лучше решить задачу под ваш объект.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="#form" class="btn-primary">Оставить заявку</a>
+            <a href="index.html" class="btn-secondary">Вернуться на главную</a>
+          </div>
+        </div>
+
+        <div class="hero-panel glass">
+          <img src="images34.webp" alt="Контакты и инженерные работы">
+          <div class="hero-panel-card">
+            <div class="text-sm text-amber-200 mb-2">На связи по вашему объекту</div>
+            <div class="text-xl font-bold">Ответим, обсудим задачу и предложим следующий шаг</div>
+            <div class="text-sm text-slate-300 mt-2">
+              Удобный формат связи: звонок, WhatsApp, Telegram или заявка с сайта.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-premium">
+      <div class="mb-12">
+        <div class="text-sm uppercase tracking-[0.22em] text-amber-200 mb-4">Связь</div>
+        <h2 class="section-title gold-line">Выберите удобный способ</h2>
+        <p class="section-text mt-7">
+          Ниже — быстрые каналы связи. Можешь оставить заявку через форму или написать напрямую.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="tel:+79999999999" class="contact-card">
+          <div class="contact-card-top">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Телефон</div>
+              <div class="contact-value">+7 999 999 99 99</div>
+            </div>
+          </div>
+          <div class="contact-desc">
+            Для оперативного обсуждения объекта, сроков и деталей работ.
+          </div>
+        </a>
+
+        <a href="https://wa.me/79999999999" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-top">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">Написать сейчас</div>
+            </div>
+          </div>
+          <div class="contact-desc">
+            Быстро отправить фото объекта, вопросы или описание задачи.
+          </div>
+        </a>
+
+        <a href="https://t.me/your_username" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-top">
+            <div class="contact-icon">✈️</div>
+            <div>
+              <div class="contact-label">Telegram</div>
+              <div class="contact-value">@your_username</div>
+            </div>
+          </div>
+          <div class="contact-desc">
+            Удобно для переписки, файлов, фото и обсуждения работ.
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="section">
+    <div class="container-premium">
+      <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">
+        <div class="form-card">
+          <div class="form-title">Оставить заявку</div>
+          <div class="form-subtitle">
+            Заполните форму, и мы свяжемся с вами. Сейчас форма работает как стильная витрина —
+            после отправки появляется уведомление. Позже можно подключить реальную отправку в Telegram или на почту.
+          </div>
+
+          <form onsubmit="sendForm(event)">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="input-group">
+                <label class="input-label">Ваше имя</label>
+                <input id="name" required placeholder="Например, Алексей" class="input">
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">Телефон</label>
+                <input id="phone" required placeholder="+7 (999) 999-99-99" class="input">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Тип работ</label>
+              <input id="service" placeholder="Вентиляция / Канализация / Электромонтаж" class="input">
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Комментарий</label>
+              <textarea id="comment" placeholder="Кратко опишите объект, задачу или сроки" class="textarea"></textarea>
+            </div>
+
+            <button class="btn-primary" type="submit">Отправить заявку</button>
+            <div id="notice" class="notice">
+              Спасибо. Заявка принята. Сейчас это демонстрационная форма без реальной отправки.
+            </div>
+          </form>
+        </div>
+
+        <div class="grid gap-6">
+          <div class="info-card">
+            <div class="text-sm uppercase tracking-[0.22em] text-amber-200 mb-4">Что можно отправить</div>
+            <div class="mini-title">Для быстрой оценки</div>
+            <div class="mini-text">
+              Пришлите фотографии объекта, примерные размеры, вид работ и желаемые сроки.
+              Чем точнее вводные, тем быстрее можно сориентироваться по следующему шагу.
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-title">Вентиляция</div>
+            <div class="mini-text">
+              Воздуховоды, монтаж систем, обслуживание и сопутствующие инженерные решения.
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-title">Канализация</div>
+            <div class="mini-text">
+              Внутренние и наружные системы, подготовка трасс и реализация под объект.
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-title">Электромонтаж</div>
+            <div class="mini-text">
+              Щиты, автоматика, прокладка кабельных трасс, подключение и пусконаладка.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container-premium flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+      <div>© 2026 ООО Климат Системс</div>
+      <div>Вентиляция • Канализация • Электромонтаж</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/79999999999" class="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+  <script>
+    function sendForm(e) {
+      e.preventDefault();
+      const notice = document.getElementById("notice");
+      notice.classList.add("show");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
